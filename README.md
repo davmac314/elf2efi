@@ -237,11 +237,11 @@ For x86-64:
    application entry point as ms_abi using `__attribute__((ms_abi))`. GCC
    documentation implies that `-maccumulate-outgoing-args` will also be
    required "currently" but in practice it doesn't seem to be necessary.
- * Don't use SSE or similar extensions (beyond MMX). These may be supported
-   by the processor but not enabled by the EFI environment. For example, using
-   `-march=x86-64 -mno-sse` should work. Failure to do this may result in a
-   binary that works in QEMU but fails on real hardware (or when run in QEMU
-   with KVM).
+ * Consider avoiding the use of SSE or similar extensions (beyond MMX), to
+   avoid firmware bugs where the SSE registers are not correctly
+   saved/restored across firmware calls or in firmware interrupt handlers.
+   Using `-march=x86-64 -mno-sse` should work; the downside is that the
+   compiler may not allow the use of floating point arithmetic/variables.
 
 If using elf2efi, also:
 
